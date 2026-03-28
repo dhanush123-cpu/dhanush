@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Event Hub</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI';}
+body{background:linear-gradient(135deg,#1e3a8a,#0f172a);color:white;}
+
+header{
+  text-align:center;
+  padding:20px;
+  background:rgba(0,0,0,0.5);
+  backdrop-filter:blur(10px);
+}
+
+header h1{color:#38bdf8;}
+
+section{padding:40px;}
+
+.events{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:20px;
+}
+
+.card{
+  background:#1e293b;
+  padding:20px;
+  border-radius:15px;
+  text-align:center;
+  transition:0.3s;
+  box-shadow:0 10px 20px rgba(0,0,0,0.5);
+}
+
+.card:hover{
+  transform:translateY(-10px) scale(1.03);
+}
+
+.card h3{color:#38bdf8;margin-bottom:10px;}
+
+.btn{
+  margin-top:10px;
+  padding:10px 20px;
+  border:none;
+  border-radius:20px;
+  background:#38bdf8;
+  cursor:pointer;
+  font-weight:bold;
+}
+
+.form-section{
+  background:#020617;
+  border-radius:15px;
+}
+
+form{
+  max-width:500px;
+  margin:auto;
+}
+
+input,select{
+  width:100%;
+  padding:10px;
+  margin:10px 0;
+  border:none;
+  border-radius:8px;
+}
+
+footer{
+  text-align:center;
+  padding:15px;
+  background:#020617;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>🎉 Event Hub</h1>
+  <p>Explore & Participate in Exciting Events</p>
+</header>
+
+<section>
+  <h2 style="text-align:center;margin-bottom:20px;">Upcoming Events</h2>
+  <div class="events">
+
+    <div class="card">
+      <h3>💻 Hackathon</h3>
+      <p>Show your coding skills and win prizes!</p>
+      <button class="btn" onclick="selectEvent('Hackathon')">Participate</button>
+    </div>
+
+    <div class="card">
+      <h3>🎨 Design Contest</h3>
+      <p>Create stunning UI/UX designs.</p>
+      <button class="btn" onclick="selectEvent('Design Contest')">Participate</button>
+    </div>
+
+    <div class="card">
+      <h3>🎤 Tech Talk</h3>
+      <p>Learn from industry experts.</p>
+      <button class="btn" onclick="selectEvent('Tech Talk')">Participate</button>
+    </div>
+
+  </div>
+</section>
+
+<section class="form-section">
+  <h2 style="text-align:center;margin-bottom:20px;">Register Here</h2>
+
+  <form onsubmit="submitForm(event)">
+    <input type="text" placeholder="Your Name" required>
+    <input type="email" placeholder="Your Email" required>
+
+    <select id="eventSelect" required>
+      <option value="">Select Event</option>
+      <option>Hackathon</option>
+      <option>Design Contest</option>
+      <option>Tech Talk</option>
+    </select>
+
+    <button class="btn" type="submit">Submit</button>
+  </form>
+</section>
+
+<footer>
+  <p>© 2026 Event Hub</p>
+</footer>
+
+<script>
+function selectEvent(eventName){
+  document.getElementById("eventSelect").value = eventName;
+  window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'});
+}
+
+function submitForm(e){
+  e.preventDefault();
+  alert("Successfully Registered! 🎉");
+}
+</script>
+
+</body>
+</html>
